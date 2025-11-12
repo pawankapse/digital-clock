@@ -1,4 +1,4 @@
-body {
+/* body {
     margin: 0;
     padding: 0;
     font-family: 'Arial', sans-serif;
@@ -35,4 +35,104 @@ body {
 
 span {
     margin: 0 5px;
+} */
+/* ----- Body ----- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #0c0c0c, #1a1a1a);
+    overflow: hidden;
+}
+
+/* ----- Neon Watch Container ----- */
+.neon-watch {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(0,255,255,0.1), rgba(0,255,255,0.05));
+    box-shadow: 0 0 40px #0ff, 0 0 80px rgba(0,255,255,0.2), inset 0 0 30px #0ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.neon-watch:hover {
+    transform: rotate(-2deg) scale(1.05);
+    box-shadow: 0 0 70px #0ff, 0 0 120px rgba(0,255,255,0.5), inset 0 0 40px #0ff;
+}
+
+/* ----- Watch Face ----- */
+.watch-face {
+    position: relative;
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: inset 0 0 20px #0ff, 0 0 40px #0ff;
+}
+
+/* ----- Time Styling ----- */
+.time {
+    font-size: 50px;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff;
+    letter-spacing: 5px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.colon {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+
+/* ----- Animated Seconds Ring ----- */
+.seconds-ring {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 4px solid rgba(0,255,255,0.2);
+    clip-path: circle(50%);
+    transform: rotate(-90deg);
+    pointer-events: none;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 500px) {
+    .neon-watch {
+        width: 220px;
+        height: 220px;
+    }
+    .watch-face {
+        width: 90%;
+        height: 90%;
+    }
+    .time {
+        font-size: 30px;
+        letter-spacing: 3px;
+    }
+    .seconds-ring {
+        width: 200px;
+        height: 200px;
+    }
 }
